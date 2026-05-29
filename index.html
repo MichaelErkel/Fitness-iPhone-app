@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f6f5b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Fit 4W">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <title>Bauch & Muskel – 4 Wochen</title>
+  <style>
+    :root{
+      --bg:#f7f3ea; --card:#fffdf8; --text:#1e2420; --muted:#667069; --line:#e7decf;
+      --green:#1f6f5b; --green2:#2c846e; --yellow:#f2c94c; --danger:#b94a48;
+      --shadow:0 10px 30px rgba(32,31,28,.08); --radius:20px;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;}
+    body{min-height:100dvh;padding-bottom:calc(78px + env(safe-area-inset-bottom));}
+    .app{max-width:820px;margin:0 auto;}
+    header{position:sticky;top:0;z-index:5;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:linear-gradient(180deg,rgba(247,243,234,.98),rgba(247,243,234,.88));backdrop-filter:blur(12px);border-bottom:1px solid rgba(231,222,207,.72)}
+    .toprow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    h1{font-size:22px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+    .sub{font-size:13px;color:var(--muted);margin-top:4px}
+    .pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 11px;font-size:12px;font-weight:700;color:var(--green);white-space:nowrap;box-shadow:var(--shadow)}
+    main{padding:14px 14px 22px;}
+    section.view{display:none;animation:fade .15s ease-out}.view.active{display:block}@keyframes fade{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:none}}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:12px 0;overflow:hidden}
+    .hero{background:linear-gradient(135deg,#1f6f5b,#2c846e);color:white;border:0}.hero .muted,.hero .sub{color:rgba(255,255,255,.82)}
+    h2{font-size:20px;margin:0 0 10px;letter-spacing:-.015em}h3{font-size:16px;margin:0 0 8px}h4{font-size:14px;margin:12px 0 6px;color:#21352d}
+    p{line-height:1.45;margin:6px 0 9px}.muted{color:var(--muted);font-size:14px}.tiny{font-size:12px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    @media (max-width:430px){.grid,.grid3{grid-template-columns:1fr}.hide-small{display:none}}
+    .metric{background:rgba(31,111,91,.08);border:1px solid rgba(31,111,91,.12);border-radius:16px;padding:12px}.metric strong{display:block;font-size:20px}.metric span{font-size:12px;color:var(--muted)}
+    .progressbar{height:10px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden;margin-top:10px}.progressbar .fill{height:100%;background:white;border-radius:999px;width:0}
+    .checklist{display:grid;gap:9px;margin-top:8px}.check{display:flex;align-items:center;gap:10px;background:#faf6ee;border:1px solid var(--line);border-radius:14px;padding:11px}.check input{width:22px;height:22px;accent-color:var(--green)}.check span{font-size:14px;font-weight:650}
+    button,.btn{border:0;border-radius:14px;padding:11px 14px;background:var(--green);color:white;font-weight:750;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}button.secondary,.btn.secondary{background:#efe8dc;color:#25342e}button.ghost{background:transparent;color:var(--green);border:1px solid rgba(31,111,91,.25)}button.danger{background:#f7e4e2;color:var(--danger)}button:active{transform:scale(.985)}
+    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.space{justify-content:space-between}.stack{display:grid;gap:10px}.tag{display:inline-flex;align-items:center;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:700;background:#efe8dc;color:#405148;margin:2px 4px 2px 0}.tag.good{background:#e3f1eb;color:#1f6f5b}.tag.warn{background:#fff1cc;color:#7d5b00}
+    .daycard{border:1px solid var(--line);background:#fffaf1;border-radius:16px;padding:12px;margin:9px 0}.daycard.today{outline:2px solid var(--green);background:#f3fbf7}.dayhead{display:flex;align-items:start;justify-content:space-between;gap:10px}.daynum{font-weight:800;color:var(--green)}
+    .meal{border-top:1px dashed var(--line);padding-top:9px;margin-top:9px;font-size:14px}.meal b{color:#334139}
+    details{border:1px solid var(--line);background:#fffaf1;border-radius:16px;padding:12px;margin:9px 0}summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:20px;color:var(--green)}details[open] summary:after{content:'–'}ol,ul{padding-left:20px;line-height:1.45}li{margin:4px 0}
+    input,textarea,select{width:100%;border:1px solid var(--line);background:white;border-radius:14px;padding:11px 12px;font:inherit;color:var(--text)}label{font-size:12px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(max-width:430px){.formgrid{grid-template-columns:1fr}}
+    table{width:100%;border-collapse:separate;border-spacing:0 7px;font-size:13px}th{color:var(--muted);text-align:left;font-size:12px}td{background:#fffaf1;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}td:first-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px;font-weight:800;color:var(--green)}td:last-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0}
+    .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:8;background:rgba(255,253,248,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px}.bottomnav button{background:transparent;color:var(--muted);border-radius:13px;padding:8px 7px;min-width:58px;display:grid;gap:2px;font-size:10px}.bottomnav button .ico{font-size:20px;line-height:1}.bottomnav button.active{background:#e9f4ef;color:var(--green)}
+    .timer{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#faf6ee;border-radius:16px;padding:12px;border:1px solid var(--line)}.timer .time{font-variant-numeric:tabular-nums;font-size:32px;font-weight:850;color:var(--green)}
+    .notice{background:#fff7d8;border:1px solid #f1d27e;border-radius:16px;padding:12px;color:#5b4b18}.hidden{display:none!important}
+  </style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="toprow">
+    <div><h1>Bauch & Muskel</h1><div class="sub">4 Wochen · ohne Geräte · Büro & Mittagspause</div></div>
+    <div class="pill" id="weekPill">Woche 1</div>
+  </div>
+</header>
+<main>
+  <section id="today" class="view active"></section>
+  <section id="plan" class="view"></section>
+  <section id="nutrition" class="view"></section>
+  <section id="exercises" class="view"></section>
+  <section id="progress" class="view"></section>
+  <section id="settings" class="view"></section>
+</main>
+</div>
+<nav class="bottomnav" aria-label="Hauptnavigation">
+  <button data-tab="today" class="active"><span class="ico">●</span><span>Heute</span></button>
+  <button data-tab="plan"><span class="ico">▦</span><span>Plan</span></button>
+  <button data-tab="nutrition"><span class="ico">◐</span><span>Essen</span></button>
+  <button data-tab="exercises"><span class="ico">↟</span><span>Übungen</span></button>
+  <button data-tab="progress"><span class="ico">⌁</span><span>Fortschritt</span></button>
+  <button data-tab="settings"><span class="ico">⚙</span><span>Mehr</span></button>
+</nav>
+<script>
+const $ = sel => document.querySelector(sel);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+const fmt = d => d.toISOString().slice(0,10);
+const todayStr = () => fmt(new Date());
+const parseLocal = s => { const [y,m,d] = (s||todayStr()).split('-').map(Number); return new Date(y,m-1,d); };
+const clamp = (n,min,max)=>Math.max(min,Math.min(max,n));
+const store = {
+  get(k, fallback){ try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch(e){ return fallback; }},
+  set(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
+};
+
+const workouts = {
+ A:{title:'Training A – Oberkörper & Rumpf', short:'Liegestütze, Rücken, Plank, Dead Bug, Side Plank', ids:['pushup','snow','plank','deadbug','sideplank']},
+ B:{title:'Training B – Beine, Po & Rumpf', short:'Kniebeugen, Lunges, Glute Bridge, Hip Hinge, Wall Sit', ids:['squat','lunge','bridge','hinge','wallsit']},
+ C:{title:'Training C – Mittagspausen-Intervall', short:'Zügiges Gehen oder Treppen in der Mittagspause', ids:['walk','stairs']},
+ D:{title:'Training D – Beweglichkeit & Erholung', short:'Hüfte, Rücken, Cat-Cow, Kindhaltung oder tiefe Hocke', ids:['hipflexor','rotation','catcow','child','deepSquat']},
+ R:{title:'Frei oder sanfte Bewegung', short:'10 Minuten Mobility oder Spaziergang reichen heute', ids:['hipflexor','catcow','child']}
+};
+const days = [
+ {d:1,w:1,code:'A',dose:'2 Runden · 12 Min.',goal:'Technik lernen'}, {d:2,w:1,code:'B',dose:'2 Runden · 12–15 Min.',goal:'Beine aktivieren'}, {d:3,w:1,code:'C',dose:'15 Min.',goal:'Mittagspause nutzen'}, {d:4,w:1,code:'A',dose:'2 Runden',goal:'Sauberer werden'}, {d:5,w:1,code:'B',dose:'2 Runden',goal:'Nicht ins Muskelversagen'}, {d:6,w:1,code:'D',dose:'8–12 Min. + Spaziergang',goal:'Erholung'}, {d:7,w:1,code:'R',dose:'frei oder D',goal:'Gate 1 messen'},
+ {d:8,w:2,code:'A',dose:'3 Runden',goal:'Mehr Gesamtarbeit'}, {d:9,w:2,code:'B',dose:'3 Runden',goal:'Saubere Lunges'}, {d:10,w:2,code:'C',dose:'18–20 Min.',goal:'Mehr Bewegung'}, {d:11,w:2,code:'A',dose:'3 Runden',goal:'Plank +5–10 s'}, {d:12,w:2,code:'B',dose:'3 Runden',goal:'Wall Sit länger'}, {d:13,w:2,code:'D',dose:'8–12 Min. + Spaziergang',goal:'Locker bewegen'}, {d:14,w:2,code:'R',dose:'frei oder D',goal:'Gate 2 messen'},
+ {d:15,w:3,code:'A',dose:'3 Runden',goal:'Schwerere Liegestütz-Variante'}, {d:16,w:3,code:'B',dose:'3 Runden',goal:'Kniebeuge 3 s runter'}, {d:17,w:3,code:'C',dose:'20 Min.',goal:'Intervalle konsequent'}, {d:18,w:3,code:'A',dose:'3 Runden',goal:'Weniger Pause'}, {d:19,w:3,code:'B',dose:'3 Runden',goal:'Einbeinige Bridge testen'}, {d:20,w:3,code:'D',dose:'8–12 Min. + Spaziergang',goal:'Erholung'}, {d:21,w:3,code:'R',dose:'frei oder D',goal:'Gate 3 messen'},
+ {d:22,w:4,code:'A',dose:'3–4 Runden',goal:'Mehr Qualität'}, {d:23,w:4,code:'B',dose:'3–4 Runden',goal:'Kraftausdauer'}, {d:24,w:4,code:'C',dose:'20 Min.',goal:'Letzter harter Lunch-Walk'}, {d:25,w:4,code:'A',dose:'3 Runden',goal:'Nicht komplett erschöpfen'}, {d:26,w:4,code:'B',dose:'3 Runden',goal:'Sauber abschließen'}, {d:27,w:4,code:'D',dose:'8–12 Min. + Spaziergang',goal:'Locker bleiben'}, {d:28,w:4,code:'R',dose:'Re-Test',goal:'Bauchumfang, Fotos, Plank, Liegestütze, Kniebeugen'}
+];
+const gates = [
+ {label:'Start', day:1, target:'Bauchumfang, Gewicht, Foto, Plank, Liegestütze, Kniebeugen messen.'},
+ {label:'Gate 1', day:7, target:'5/7 Trainingstage, Fast Food max. 3×, an 5 Tagen Proteinfrühstück oder Proteinmittag.'},
+ {label:'Gate 2', day:14, target:'6/7 Trainingstage, Fast Food max. 2×, 100 g Protein an 4–5 Tagen.'},
+ {label:'Gate 3', day:21, target:'6/7 Trainingstage, Fast Food max. 1×, Lunch-Walk 3–4×.'},
+ {label:'Finale', day:28, target:'Bauchumfang und Kraftwerte erneut messen. Gewicht darf ähnlich bleiben.'}
+];
+const meals = {
+ 1:[
+ ['Quark-Bowl','Vollkornbrot mit Käse/Ei + Paprika','Apfel + 20 g Nüsse','Familienessen, ½ Teller Gemüse'],
+ ['Vollkornbrot herzhaft','Supermarkt-Salat + Thunfisch/Feta/Bohnen + Vollkornbrötchen','Quark/Skyr','Familienessen'],
+ ['Quark-Bowl','Fast Food erlaubt: ohne Pommes + Wasser','Paprika + Hummus','Familienessen, keine zweite Portion'],
+ ['Vollkornbrot + Hüttenkäse','Vollkornwrap mit Hähnchen/Tofu/Käse + Gemüse','Obst','Familienessen'],
+ ['Quark-Bowl','Bäckerei: Vollkornbrötchen mit Ei/Käse + Gemüse','Skyr','Familienessen'],
+ ['Später Brunch: Vollkorn + Ei/Käse','Leicht: Quark oder Salat','Nach Bedarf','Familienessen'],
+ ['Quark-Bowl','Reste vom Abendessen','Paprika/Karotten','Familienessen']
+ ],
+ 2:[
+ ['Quark-Bowl','Wrap mit Quark-Dip, Paprika, Käse/Hähnchen/Tofu','Obst + Nüsse','Familienessen'],
+ ['Vollkornbrot + Ei','Salat-Bowl + Bohnen/Feta/Thunfisch','Skyr','Familienessen'],
+ ['Quark-Bowl','Vollkornbrotbox: Käse, Ei, Paprika, Gurke','Hüttenkäse','Familienessen'],
+ ['Skyr + Haferflocken','Fast Food Smart Choice: Wrap/Salat/Bowl, Wasser','Obst','Familienessen'],
+ ['Vollkornbrot herzhaft','Reste-Box oder Supermarkt-Salat','Quark','Familienessen'],
+ ['Quark-Bowl','Vollkornnudel-/Reissalat mit Protein','Gemüse-Sticks','Familienessen'],
+ ['Frei, aber proteinreich','Reste','Nach Bedarf','Familienessen']
+ ],
+ 3:[
+ ['Quark-Bowl','Vollkornwrap + Protein + viel Gemüse','Apfel + Käsewürfel','Familienessen'],
+ ['Vollkornbrot + Hüttenkäse','Salat-Bowl + Vollkornbrötchen','Skyr','Familienessen'],
+ ['Quark-Bowl','Quark-Dip + Kartoffeln/Vollkornbrot + Paprika','Nüsse','Familienessen'],
+ ['Skyr + Haferflocken','Reste-Box','Obst','Familienessen'],
+ ['Vollkornbrot + Ei/Käse','Optional 1× Fast Food Smart Choice','Paprika + Hummus','Familienessen'],
+ ['Brunch proteinreich','Leichtes Mittagessen','Nach Bedarf','Familienessen'],
+ ['Quark-Bowl','Reste','Skyr','Familienessen']
+ ],
+ 4:[
+ ['Quark-Bowl','Vollkornbrotbox + Ei/Käse + Paprika','Obst + Nüsse','Familienessen'],
+ ['Vollkornbrot herzhaft','Salat-Bowl + Bohnen/Feta/Thunfisch','Quark','Familienessen'],
+ ['Quark-Bowl','Wrap oder Reste-Box','Gemüse-Sticks','Familienessen'],
+ ['Skyr + Haferflocken','Vollkornbrötchen + Proteinbelag + Gemüse','Hüttenkäse','Familienessen'],
+ ['Quark-Bowl','Smart Choice auswärts, aber ohne Pommes/Softdrink','Obst','Familienessen'],
+ ['Frei, proteinreich','Leicht','Nach Bedarf','Familienessen'],
+ ['Quark-Bowl','Reste','Skyr','Familienessen + Re-Test vorbereiten']
+ ]
+};
+const exercises = {
+ pushup:{group:'A',name:'Liegestütze',target:'Brust, Schultern, Trizeps, Bauchspannung',steps:['Hände etwas breiter als schulterbreit aufsetzen.','Bauch und Gesäß anspannen, Körper bleibt wie ein Brett.','Ellenbogen leicht schräg nach hinten führen.','Brust kontrolliert Richtung Boden/Tisch/Wand senken.','Hochdrücken, ohne ins Hohlkreuz zu fallen.'],tips:['Leicht: Wand oder Schreibtisch.','Mittel: Knie-Liegestütz.','Schwer: normaler Liegestütz.','Ziel: 6–15 saubere Wiederholungen.']},
+ snow:{group:'A',name:'Reverse Snow Angels',target:'Oberer Rücken, hintere Schultern, Haltung',steps:['Auf den Bauch legen, Stirn ggf. auf Handtuch.','Arme neben dem Körper, Schultern weg von den Ohren.','Arme und Brust minimal anheben.','Arme langsam seitlich nach oben führen.','Kontrolliert zurückführen.'],tips:['Nicht mit Schwung arbeiten.','Nicht stark ins Hohlkreuz gehen.','Ziel: 10–15 Wiederholungen.']},
+ plank:{group:'A',name:'Plank / Unterarmstütz',target:'Bauch, Rumpfspannung, Schultern',steps:['Unterarme auf den Boden, Ellenbogen unter den Schultern.','Beine ausstrecken oder Knie am Boden lassen.','Körper bildet eine gerade Linie.','Bauch und Gesäß anspannen.','Ruhig weiteratmen.'],tips:['Becken nicht absinken lassen.','Po nicht zu hoch schieben.','Ziel: 20–45 Sekunden sauber halten.']},
+ deadbug:{group:'A',name:'Dead Bug',target:'Tiefe Bauchmuskulatur, Rumpfkontrolle',steps:['Auf den Rücken legen, Beine anheben, Knie 90 Grad.','Arme zeigen zur Decke.','Unteren Rücken leicht Richtung Boden drücken.','Rechten Arm und linkes Bein langsam strecken.','Zurück zur Mitte, Seite wechseln.'],tips:['Langsam bewegen.','Rücken bleibt möglichst am Boden.','Ziel: 8–12 pro Seite.']},
+ sideplank:{group:'A',name:'Side Plank / Seitstütz',target:'Seitliche Bauchmuskulatur, Rumpf, Hüfte',steps:['Seitlich hinlegen, Unterarm unter die Schulter.','Knie angewinkelt oder Beine gestreckt.','Hüfte vom Boden heben.','Körper bildet eine gerade Linie.','Halten und atmen.'],tips:['Schulter weg vom Ohr.','Nicht nach vorne oder hinten kippen.','Ziel: 15–30 Sekunden pro Seite.']},
+ squat:{group:'B',name:'Kniebeugen',target:'Oberschenkel, Po, Rumpf',steps:['Füße etwa schulterbreit, Fußspitzen leicht außen.','Hüfte nach hinten schieben, als würdest du dich setzen.','Knie beugen, Rücken bleibt lang.','Knie zeigen Richtung Fußspitzen.','Über die ganze Fußfläche wieder hochdrücken.'],tips:['Leicht: Stuhl-Kniebeuge.','Fersen bleiben am Boden.','Ziel: 12–20 Wiederholungen.']},
+ lunge:{group:'B',name:'Reverse Lunges',target:'Oberschenkel, Po, Gleichgewicht',steps:['Aufrecht stehen, Füße hüftbreit.','Mit einem Bein nach hinten steigen.','Hinteres Knie Richtung Boden senken.','Vorderes Knie bleibt stabil über dem Fuß.','Über das vordere Bein zurück in den Stand.'],tips:['Bei Bedarf an Wand/Tisch festhalten.','Schritt nicht zu klein machen.','Ziel: 8–12 pro Seite.']},
+ bridge:{group:'B',name:'Glute Bridge / Hüftbrücke',target:'Po, hintere Oberschenkel, Rumpfstabilität',steps:['Auf den Rücken legen, Füße aufstellen.','Bauch leicht anspannen.','Fersen in den Boden drücken.','Hüfte heben, bis Knie, Hüfte und Schulter eine Linie bilden.','Oben kurz halten, langsam absenken.'],tips:['Nicht ins Hohlkreuz drücken.','Schwerer: einbeinig.','Ziel: 15–20 Wiederholungen.']},
+ hinge:{group:'B',name:'Einbeiniger Hip Hinge',target:'Po, hintere Oberschenkel, Gleichgewicht',steps:['Auf ein Bein stellen, Standbein leicht beugen.','Bauch anspannen.','Hüfte nach hinten schieben.','Oberkörper neigt sich nach vorne, freies Bein nach hinten.','Kontrolliert wieder aufrichten.'],tips:['Rücken bleibt lang.','Leicht: mit einer Hand festhalten.','Ziel: 8–10 pro Seite.']},
+ wallsit:{group:'B',name:'Wall Sit / Wandsitz',target:'Oberschenkel, Rumpfspannung, Kraftausdauer',steps:['Rücken an eine Wand lehnen.','Füße 40–60 cm nach vorne setzen.','Langsam nach unten rutschen.','Knie etwa 90 Grad oder höher.','Halten und atmen.'],tips:['Nicht mit Händen auf Oberschenkeln stützen.','Leichter: weniger tief.','Ziel: 30–60 Sekunden.']},
+ walk:{group:'C',name:'Zügiges Gehen mit Intervallen',target:'Ausdauer, Kalorienverbrauch, Stressabbau',steps:['3 Minuten locker gehen.','10 Runden: 1 Minute sehr zügig, 1 Minute normal.','2 Minuten locker auslaufen.'],tips:['In schnellen Minuten deutlich schneller atmen.','Kurze Sätze sollten noch möglich sein.']},
+ stairs:{group:'C',name:'Treppen-Training',target:'Beine, Po, Herz-Kreislauf',steps:['2 Minuten locker warmgehen.','Treppe zügig hochgehen.','Langsam und kontrolliert runtergehen.','10–15 Minuten wiederholen.'],tips:['Nicht springen.','Bei Knieschmerzen lieber normales Gehen.']},
+ hipflexor:{group:'D',name:'Hüftbeuger-Dehnung',target:'Viel Sitzen, Hüftspannung, Hohlkreuz-Tendenz',steps:['Halber Kniestand: ein Knie am Boden, ein Fuß vorne.','Oberkörper aufrichten.','Po der hinteren Seite leicht anspannen.','Hüfte minimal nach vorne schieben.','30–45 Sekunden halten, Seite wechseln.'],tips:['Nicht ins Hohlkreuz fallen.','Angenehmes Ziehen, kein Schmerz.']},
+ rotation:{group:'D',name:'Brustwirbelsäulen-Rotation',target:'Oberer Rücken, Bürohaltung',steps:['In den Vierfüßlerstand gehen.','Eine Hand an den Hinterkopf.','Ellenbogen Richtung Boden führen.','Ellenbogen zur Decke aufdrehen, Blick folgt.','Langsam wiederholen.'],tips:['Hüfte möglichst stabil halten.','Ziel: 8 pro Seite.']},
+ catcow:{group:'D',name:'Cat-Cow',target:'Wirbelsäulenbeweglichkeit, Rückenentspannung',steps:['Vierfüßlerstand, Hände unter Schultern.','Ausatmen: Rücken rund, Kopf leicht senken.','Einatmen: Brustbein nach vorne, Rücken sanft durchhängen.','Langsam wechseln.'],tips:['Nicht erzwingen.','Ziel: 10 Wiederholungen.']},
+ child:{group:'D',name:'Kindhaltung',target:'Rückenentspannung, Schultern, Atmung',steps:['Knie dich auf den Boden.','Gesäß Richtung Fersen setzen.','Arme nach vorne ausstrecken.','Stirn Richtung Boden.','Ruhig in den Rücken atmen.'],tips:['Bei Knieproblemen: auf den Rücken legen und Knie zur Brust ziehen.','Ziel: 45–60 Sekunden.']},
+ deepSquat:{group:'D',name:'Tiefe Hocke',target:'Hüfte, Sprunggelenke, Rücken',steps:['Füße etwas breiter als schulterbreit.','Fußspitzen leicht außen.','Langsam in die Hocke gehen.','Fersen möglichst am Boden.','Brust aufrecht, ruhig atmen.'],tips:['Bei Bedarf an Türrahmen/Tisch festhalten.','Kein Schmerz in Knie oder Hüfte.','Ziel: 30–60 Sekunden.']}
+};
+
+function getStartDate(){
+  let s = store.get('fit4w_startDate', null);
+  if(!s){ s = todayStr(); store.set('fit4w_startDate', s); }
+  return s;
+}
+function currentDay(){
+  const start = parseLocal(getStartDate());
+  const now = new Date(); now.setHours(0,0,0,0); start.setHours(0,0,0,0);
+  const diff = Math.floor((now - start) / 86400000) + 1;
+  return clamp(diff, 1, 28);
+}
+function getLog(){ return store.get('fit4w_log', {}); }
+function setLog(log){ store.set('fit4w_log', log); }
+function getMeasurements(){ return store.get('fit4w_measurements', {}); }
+function setMeasurements(m){ store.set('fit4w_measurements', m); }
+function dayMeal(day){ const wk = days[day-1].w; const idx = (day-1)%7; return meals[wk][idx]; }
+function isChecked(day,key){ const log = getLog(); return !!(log[day] && log[day][key]); }
+function setChecked(day,key,val){ const log = getLog(); log[day] = log[day] || {}; log[day][key]=val; setLog(log); }
+function completionForDay(day){ const keys=['training','protein','smartLunch','water','walk','noFastFood']; return keys.filter(k=>isChecked(day,k)).length; }
+function completedTrainingCount(w){ return days.filter(d=>d.w===w && isChecked(d.d,'training')).length; }
+function fastFoodCount(w){ return days.filter(d=>d.w===w && !isChecked(d.d,'noFastFood')).length; }
+
+function renderToday(){
+  const dnum = currentDay(); const d = days[dnum-1]; const wo = workouts[d.code]; const meal = dayMeal(dnum); const progress = Math.round(dnum/28*100);
+  $('#weekPill').textContent = `Tag ${dnum} · Woche ${d.w}`;
+  $('#today').innerHTML = `
+    <div class="card hero">
+      <div class="row space"><div><h2>Heute: Tag ${dnum}</h2><div class="sub">${wo.title}</div></div><span class="tag">${d.dose}</span></div>
+      <p class="muted">Ziel: ${d.goal}</p>
+      <div class="progressbar"><div class="fill" style="width:${progress}%"></div></div>
+      <div class="tiny" style="color:rgba(255,255,255,.82);margin-top:6px">${progress}% des 4-Wochen-Plans</div>
+    </div>
+    <div class="card">
+      <h2>Checkliste</h2>
+      <div class="checklist">
+        ${checkHtml(dnum,'training','Training erledigt')}
+        ${checkHtml(dnum,'protein','Protein-Mahlzeit geschafft')}
+        ${checkHtml(dnum,'smartLunch','Mittagessen ohne Fast-Food-Autopilot')}
+        ${checkHtml(dnum,'water','Wasser statt Softdrink')}
+        ${checkHtml(dnum,'walk','10+ Minuten gegangen oder Treppe genutzt')}
+        ${checkHtml(dnum,'noFastFood','Heute kein Fast Food')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="row space"><h2>Training</h2><button class="secondary" onclick="startTimer(60)">60s Timer</button></div>
+      <p><b>${wo.title}</b><br><span class="muted">${wo.short}</span></p>
+      <div class="timer"><div><div class="tiny">Timer</div><div class="time" id="timerDisplay">01:00</div></div><div class="row"><button onclick="toggleTimer()" id="timerBtn">Start</button><button class="secondary" onclick="resetTimer()">Reset</button></div></div>
+      <div style="margin-top:10px">${wo.ids.map(id=>exerciseDetails(id,true)).join('')}</div>
+    </div>
+    <div class="card">
+      <h2>Essen heute</h2>
+      <div class="meal"><b>Erste Mahlzeit:</b> ${meal[0]}</div>
+      <div class="meal"><b>Mittag:</b> ${meal[1]}</div>
+      <div class="meal"><b>Snack:</b> ${meal[2]}</div>
+      <div class="meal"><b>Abend:</b> ${meal[3]}</div>
+      <p class="tiny">Familienabendessen bleibt. Für dich: ½ Teller Gemüse/Salat, ¼ Protein, ¼ Kohlenhydrate.</p>
+    </div>
+    <div class="card notice"><b>Merksatz:</b> Bauch weg kommt nicht durch Bauchübungen allein. Die Kombination aus Protein, weniger Fast Food, Gehen und Krafttraining macht den Unterschied.</div>
+  `;
+  bindChecks(); renderGateIfNeeded(dnum);
+}
+function checkHtml(day,key,label){ return `<label class="check"><input type="checkbox" data-day="${day}" data-key="${key}" ${isChecked(day,key)?'checked':''}><span>${label}</span></label>`; }
+function bindChecks(){ $$('input[type=checkbox][data-day]').forEach(cb=>cb.addEventListener('change', e=>{ setChecked(+cb.dataset.day, cb.dataset.key, cb.checked); renderProgress(false); })); }
+function renderGateIfNeeded(dnum){ if([1,7,14,21,28].includes(dnum)){ const g=gates.find(x=>x.day===dnum)||gates[0]; $('#today').insertAdjacentHTML('beforeend', `<div class="card"><h2>${g.label}</h2><p>${g.target}</p><button onclick="showTab('progress')">Messwerte eintragen</button></div>`); } }
+
+function dayCard(d){ const wo=workouts[d.code], meal=dayMeal(d.d); const done=completionForDay(d.d); return `
+  <div class="daycard ${d.d===currentDay()?'today':''}">
+    <div class="dayhead"><div><div class="daynum">Tag ${d.d} · Woche ${d.w}</div><b>${wo.title}</b><div class="muted">${d.dose} · ${d.goal}</div></div><span class="tag ${done>=4?'good':''}">${done}/6</span></div>
+    <div class="meal"><b>Mittag:</b> ${meal[1]}<br><b>Abend:</b> ${meal[3]}</div>
+  </div>`; }
+function renderPlan(){
+  $('#plan').innerHTML = `<div class="card"><h2>4-Wochen-Trainingsplan</h2><p class="muted">Tippe unten auf „Heute“, um die Tages-Checkliste zu nutzen. Hier siehst du den kompletten Ablauf.</p><div class="row">${gates.map(g=>`<span class="tag ${currentDay()>=g.day?'good':'warn'}">${g.label}: Tag ${g.day}</span>`).join('')}</div></div>` + [1,2,3,4].map(w=>`<div class="card"><h2>Woche ${w}</h2>${days.filter(d=>d.w===w).map(dayCard).join('')}</div>`).join('');
+}
+function renderNutrition(){
+ const rules = ['Jede Hauptmahlzeit braucht Protein.','Fast Food reduzieren: Woche 1 max. 3×, Woche 2 max. 2×, Woche 3 max. 1×, Woche 4 max. 0–1×.','Familienabendessen bleibt, aber Telleraufteilung nutzen.','Vollkorn als Standard.','Käse ja, aber bewusst: eher 30–50 g pro Mahlzeit.'];
+ $('#nutrition').innerHTML = `
+  <div class="card"><h2>Ernährungsregeln</h2><ul>${rules.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+  <div class="card"><h2>Standard-Frühstücke</h2>
+    <details open><summary>Quark-Bowl</summary><p>250 g Magerquark/Skyr, 40–60 g Haferflocken, Obst, Zimt, optional 10–20 g Nüsse.</p></details>
+    <details><summary>Vollkornbrot herzhaft</summary><p>2 Scheiben Vollkornbrot, Hüttenkäse/Frischkäse/Käse oder Ei, Paprika/Gurke/Tomate.</p></details>
+    <details><summary>Schnelllösung fürs Büro</summary><p>Skyr/Quark, Obst, Nüsse oder Vollkornbrötchen.</p></details>
+  </div>
+  ${[1,2,3,4].map(w=>mealTable(w)).join('')}
+  <div class="card"><h2>Einkauf für 5 Arbeitstage</h2><ul><li>1–2 kg Quark/Skyr</li><li>Haferflocken, Vollkornbrot oder Wraps</li><li>Paprika, Gurke, Tomaten, Karotten</li><li>Eier, Hüttenkäse, Frischkäse, Käse</li><li>Thunfisch, Bohnen, Linsen, Hähnchenaufschnitt, Tofu oder Falafel</li><li>Obst, Nüsse, Hummus oder Quark-Dip</li></ul></div>`;
+}
+function mealTable(w){ const names=['Mo','Di','Mi','Do','Fr','Sa','So']; return `<div class="card"><h2>Woche ${w}</h2><table><thead><tr><th>Tag</th><th>Erste Mahlzeit</th><th>Mittag</th><th class="hide-small">Snack</th><th>Abend</th></tr></thead><tbody>${meals[w].map((m,i)=>`<tr><td>${names[i]}</td><td>${m[0]}</td><td>${m[1]}</td><td class="hide-small">${m[2]}</td><td>${m[3]}</td></tr>`).join('')}</tbody></table></div>`; }
+function exerciseDetails(id, compact=false){ const e=exercises[id]; return `<details ${compact?'':'open'}><summary>${e.name}</summary><p class="muted"><b>Trainiert:</b> ${e.target}</p><ol>${e.steps.map(s=>`<li>${s}</li>`).join('')}</ol><h4>Tipps</h4><ul>${e.tips.map(t=>`<li>${t}</li>`).join('')}</ul></details>`; }
+function renderExercises(){
+  const groups = {A:'Training A – Oberkörper & Rumpf',B:'Training B – Beine, Po & Rumpf',C:'Training C – Mittagspause',D:'Training D – Beweglichkeit'};
+  $('#exercises').innerHTML = `<div class="card"><h2>Übungsbibliothek</h2><p class="muted">Saubere Technik vor Tempo. Keine stechenden Schmerzen. Lieber leichter starten und jede Woche etwas steigern.</p></div>` + Object.entries(groups).map(([g,title])=>`<div class="card"><h2>${title}</h2>${Object.entries(exercises).filter(([id,e])=>e.group===g).map(([id])=>exerciseDetails(id)).join('')}</div>`).join('') + `<div class="card"><h2>Büro-Mini-Workout</h2><p>1–3× am Tag: 10 Stuhl-Kniebeugen, 10 Schreibtisch-Liegestütze, 20 Wadenheben, 30 Sekunden aufrecht stehen und Bauch leicht anspannen.</p></div>`;
+}
+function renderProgress(setHtml=true){
+  if(!$('#progress')) return;
+  const m=getMeasurements();
+  const labels=[['start','Start'],['w1','Woche 1'],['w2','Woche 2'],['w3','Woche 3'],['w4','Finale']];
+  const start=m.start||{}, end=m.w4||{};
+  const waistDiff = start.waist && end.waist ? (Number(end.waist)-Number(start.waist)).toFixed(1) : '–';
+  const plankDiff = start.plank && end.plank ? (Number(end.plank)-Number(start.plank)) : '–';
+  const trainCounts = [1,2,3,4].map(w=>completedTrainingCount(w));
+  const noFF = [1,2,3,4].map(w=>days.filter(d=>d.w===w && isChecked(d.d,'noFastFood')).length);
+  const html = `<div class="card hero"><h2>Fortschritt</h2><div class="grid"><div class="metric"><strong>${waistDiff}</strong><span>cm Bauchumfang Final - Start</span></div><div class="metric"><strong>${plankDiff}</strong><span>Sekunden Plank Final - Start</span></div></div></div>
+    <div class="card"><h2>Wochenübersicht</h2><div class="grid">${[1,2,3,4].map((w,i)=>`<div class="metric"><strong>${trainCounts[i]}/7</strong><span>Trainingshaken Woche ${w}</span></div><div class="metric"><strong>${noFF[i]}/7</strong><span>Tage ohne Fast Food Woche ${w}</span></div>`).join('')}</div></div>
+    <div class="card"><h2>Messwerte eintragen</h2><p class="muted">Morgens nach dem Toilettengang messen: Bauchumfang auf Nabelhöhe, Gewicht, Plank, Liegestütze und Kniebeugen.</p>${labels.map(([key,label])=>measureForm(key,label,m[key]||{})).join('')}<button onclick="saveMeasurements()">Messwerte speichern</button></div>`;
+  if(setHtml) $('#progress').innerHTML = html;
+}
+function measureForm(key,label,v){ return `<details ${key==='start'||key==='w4'?'open':''}><summary>${label}</summary><div class="formgrid" data-measure="${key}"><div><label>Bauchumfang cm</label><input inputmode="decimal" name="waist" value="${v.waist||''}"></div><div><label>Gewicht kg</label><input inputmode="decimal" name="weight" value="${v.weight||''}"></div><div><label>Plank Sekunden</label><input inputmode="numeric" name="plank" value="${v.plank||''}"></div><div><label>Liegestütze 60 s</label><input inputmode="numeric" name="pushups" value="${v.pushups||''}"></div><div><label>Kniebeugen 60 s</label><input inputmode="numeric" name="squats" value="${v.squats||''}"></div><div><label>Datum</label><input type="date" name="date" value="${v.date||todayStr()}"></div></div></details>`; }
+window.saveMeasurements = function(){
+ const m={}; $$('[data-measure]').forEach(box=>{ const key=box.dataset.measure; m[key]={}; $$(`[data-measure="${key}"] input`).forEach(inp=>m[key][inp.name]=inp.value.trim()); }); setMeasurements(m); renderProgress(); alert('Gespeichert.');
+};
+function renderSettings(){
+ const start=getStartDate(); const data = JSON.stringify({startDate:start, log:getLog(), measurements:getMeasurements()}, null, 2);
+ $('#settings').innerHTML = `<div class="card"><h2>Einstellungen</h2><label>Startdatum</label><input type="date" id="startDateInput" value="${start}"><div class="row" style="margin-top:10px"><button onclick="saveStartDate()">Startdatum speichern</button><button class="secondary" onclick="showTab('today')">Zurück zu heute</button></div></div>
+ <div class="card"><h2>Daten</h2><p class="muted">Deine Haken und Messwerte werden nur lokal im Browser/auf dem Gerät gespeichert.</p><div class="row"><button class="secondary" onclick="exportData()">Daten kopieren</button><button class="danger" onclick="resetData()">Alles zurücksetzen</button></div><textarea id="exportBox" rows="8" style="margin-top:10px">${data.replace(/</g,'&lt;')}</textarea></div>
+ <div class="card notice"><b>Hinweis:</b> Diese App ersetzt keine ärztliche Beratung. Bei Schmerzen, Herz-Kreislauf-Beschwerden oder Vorerkrankungen Training bitte medizinisch abklären.</div>`;
+}
+window.saveStartDate=function(){ const v=$('#startDateInput').value || todayStr(); store.set('fit4w_startDate', v); renderAll(); showTab('today'); };
+window.resetData=function(){ if(confirm('Alle Haken und Messwerte löschen?')){ localStorage.removeItem('fit4w_log'); localStorage.removeItem('fit4w_measurements'); renderAll(); }};
+window.exportData=function(){ const box=$('#exportBox'); box.select(); document.execCommand('copy'); alert('Daten wurden in die Zwischenablage kopiert.'); };
+
+let timerSeconds=60, remaining=60, timerId=null;
+window.startTimer=function(sec){ timerSeconds=sec; remaining=sec; updateTimer(); };
+function updateTimer(){ const m=String(Math.floor(remaining/60)).padStart(2,'0'), s=String(remaining%60).padStart(2,'0'); const el=$('#timerDisplay'); if(el) el.textContent=`${m}:${s}`; const b=$('#timerBtn'); if(b) b.textContent=timerId?'Pause':'Start'; }
+window.toggleTimer=function(){ if(timerId){ clearInterval(timerId); timerId=null; updateTimer(); return; } timerId=setInterval(()=>{ remaining--; if(remaining<=0){ clearInterval(timerId); timerId=null; remaining=0; if(navigator.vibrate) navigator.vibrate([120,80,120]); } updateTimer(); },1000); updateTimer(); };
+window.resetTimer=function(){ clearInterval(timerId); timerId=null; remaining=timerSeconds; updateTimer(); };
+
+function showTab(id){
+ $$('.view').forEach(v=>v.classList.remove('active')); $('#'+id).classList.add('active');
+ $$('.bottomnav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+ if(id==='today') renderToday(); if(id==='plan') renderPlan(); if(id==='nutrition') renderNutrition(); if(id==='exercises') renderExercises(); if(id==='progress') renderProgress(); if(id==='settings') renderSettings();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+window.showTab=showTab;
+$$('.bottomnav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function renderAll(){ renderToday(); renderPlan(); renderNutrition(); renderExercises(); renderProgress(); renderSettings(); }
+renderAll(); showTab('today');
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{})); }
+</script>
+</body>
+</html>
